@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ICE AI: Живой страж сервера</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+      body {
+        font-family: 'Inter', 'Heebo', sans-serif;
+        background-color: #010409;
+      }
+      .font-space-grotesk {
+        font-family: 'Space Grotesk', 'Heebo', sans-serif;
+      }
+      .glow-effect {
+        box-shadow: 0 0 5px rgba(0, 255, 255, 0.2), 0 0 20px rgba(0, 255, 255, 0.2), 0 0 30px rgba(170, 0, 255, 0.2);
+      }
+      .text-glow-cyan {
+        text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+      }
+      .text-glow-purple {
+        text-shadow: 0 0 8px rgba(192, 132, 252, 0.6);
+      }
+      .animated-background {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 0;
+        background-color: #010409;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3e%3cpath d='M0 25 L50 25 M25 0 L25 50' stroke='rgba(0, 255, 255, 0.1)' stroke-width='0.5'/%3e%3c/svg%3e");
+        background-size: 50px 50px;
+        overflow: hidden;
+      }
+      
+      .interactive-grid {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 1;
+        pointer-events: none;
+      }
+      
+      .grid-line {
+        position: absolute;
+        background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+        height: 1px;
+        width: 100%;
+        opacity: 0.3;
+      }
+      
+      .grid-line.vertical {
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(180deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+      }
+      .animated-background::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(circle at 30% 35%, rgba(0, 255, 255, 0.05), transparent 25vmax),
+            radial-gradient(circle at 70% 40%, rgba(170, 50, 255, 0.03), transparent 30vmax);
+        opacity: 0.3;
+      }
+
+      /* --- FLOATING PARTICLES --- */
+      .shooting-star {
+        position: absolute;
+        background-color: #00ffff;
+        border-radius: 50%;
+        box-shadow: 0 0 3px rgba(0, 255, 255, 0.4), 0 0 6px rgba(0, 255, 255, 0.3);
+        opacity: 0.3;
+        animation: float-particle infinite ease-in-out;
+      }
+
+      @keyframes float-particle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.6; }
+      }
+
+      .shooting-star:nth-child(1) { width: 1px; height: 1px; top: 15%; left: 10%; }
+      .shooting-star:nth-child(2) { width: 2px; height: 2px; top: 25%; left: 80%; background-color: #c084fc; box-shadow: 0 0 3px #c084fc, 0 0 6px #c084fc; }
+      .shooting-star:nth-child(3) { width: 1px; height: 1px; top: 50%; left: 50%; }
+      .shooting-star:nth-child(4) { width: 1px; height: 1px; top: 70%; left: 20%; }
+      .shooting-star:nth-child(5) { width: 2px; height: 2px; top: 90%; left: 90%; background-color: #c084fc; box-shadow: 0 0 3px #c084fc, 0 0 6px #c084fc; }
+      .shooting-star:nth-child(6) { width: 1px; height: 1px; top: 5%; left: 30%; }
+      .shooting-star:nth-child(7) { width: 1px; height: 1px; top: 85%; left: 5%; }
+      .shooting-star:nth-child(8) { width: 2px; height: 2px; top: 40%; left: 65%; }
+
+
+
+      .grainy-overlay::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39sbGxvb29paWlnZ2dlZWVgYGBcXFxfX19dXV1hYWGvrq/sAAAA/ElEQVR42pWVaQ6AIAxFTSAiCIvi/39wa0lCkeAFU736vPj8u8M5HlI1wGGwGfCN0s3jQcQpXkGqdpzFPsVQQrQ2Q2rL5g6P4US1rHM8D0sRvMbhv4wvr8BAB49jYDyJgOIeGdgrAMjfGAlBuMGhnpYyAddyA3kdEIezkYqw4l2LAeA5uOmsplCq2w2y9Y8CoK3CtRaDrDJ9NwbvAEvtLGfDDg2g/v2o+5yP2vA0h8g2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB2I8iB-AAAAwElFTkSuQmCC');
+        opacity: 0.08;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .mouse-follower-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 255, 255, 0.1), transparent 70%);
+        pointer-events: none;
+        z-index: 30;
+        transform: translate(-50%, -50%);
+        filter: blur(30px);
+        opacity: 0.6;
+      }
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fade-in-down {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fade-in-left {
+        from { opacity: 0; transform: translateX(-20px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+       @keyframes fade-in-right {
+        from { opacity: 0; transform: translateX(20px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      /* RTL Support for Animations */
+      :root[dir="rtl"] .animate-fade-in-left {
+        animation-name: fade-in-right;
+      }
+      :root[dir="rtl"] .animate-fade-in-right {
+        animation-name: fade-in-left;
+      }
+      
+      .animate-fade-in-up { animation: fade-in-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-fade-in-down { animation: fade-in-down 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-fade-in-left { animation: fade-in-left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-fade-in-right { animation: fade-in-right 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    </style>
+      <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.2.0",
+    "react-dom": "https://esm.sh/react-dom@19.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.2.0/client"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
